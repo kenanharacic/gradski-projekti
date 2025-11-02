@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Gradski Projekti</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Administracija Projekata</h1>
+    <button id="logoutBtn">Odjava</button>
+  </header>
+
+  <main>
+<section id="new-project">
+  <h2>Novi projekt</h2>
+
+  <label for="naziv">Naziv projekta:</label>
+  <input id="naziv" type="text" placeholder="Unesite naziv projekta" />
+
+  <label for="opis">Opis projekta:</label>
+  <textarea id="opis" placeholder="Unesite opis projekta"></textarea>
+
+  <label for="odgovorna">Odgovorna osoba:</label>
+  <input id="odgovorna" type="text" placeholder="Unesite ime odgovorne osobe" />
+
+  <label for="pocetak">Datum početka:</label>
+  <input id="pocetak" type="date" />
+
+  <label for="zavrsetak">Datum završetka:</label>
+  <input id="zavrsetak" type="date" />
+
+  <label for="status">Status projekta:</label>
+  <select id="status">
+    <option value="planiranje">Planiranje</option>
+    <option value="u tijeku">U tijeku</option>
+    <option value="završen">Završen</option>
+  </select>
+
+  <label for="dokument">Dokument (opcionalno):</label>
+  <input type="file" id="dokument" accept=".pdf,.docx,.jpg,.png" />
+
+  <button id="addBtn">Dodaj projekt</button>
+</section>
+
+
+    <section id="projects-list">
+      <h2>Postojeći projekti</h2>
+      <div id="filter-section">
+  <select id="filterStatus">
+    <option value="">— Filtriraj po statusu —</option>
+    <option value="U tijeku">U tijeku</option>
+    <option value="Završen">Završen</option>
+    <option value="Planiran">Planiran</option>
+  </select>
+
+  <input type="text" id="filterPerson" placeholder="Odgovorna osoba">
+  <input type="number" id="filterYear" placeholder="Godina početka">
+
+  <button id="filterBtn">Primijeni filter</button>
+  <button id="clearFilterBtn">Poništi</button>
+</div>
+
+      <div id="projectContainer"></div>
+    </section>
+  </main>
+  <label for="dokument">Povezani dokument:</label>
+<input type="file" id="dokument" accept=".pdf,.docx,.jpg,.png" />
+
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
